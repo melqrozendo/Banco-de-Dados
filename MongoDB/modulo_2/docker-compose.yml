@@ -1,0 +1,22 @@
+services:
+ api:
+   build: . # O ponto indica que o Dockerfile está na mesma pasta
+   container_name: node-container-v.1
+   ports: 
+     - "3000:3000"
+   depends_on:
+     - mongodb # Garante que o bando suba antes da API
+   environment:
+     - NODE_ENV=production
+
+  # Serviço do Banco de Dados
+ mongodb:
+   image: mongo:latest
+   container_name: mongo-container-v.2
+   ports:
+     - "27017:27017"
+   volumes:
+     - mongo-data:/data/db
+
+volumes:
+ mongo-data:
